@@ -23,11 +23,20 @@ How to write and commit code. The task loop is in [AGENTS.md](../AGENTS.md). Pro
 
 Backend behavior and frontend behavior are each committed red, then green, then refactor when a refactor is needed.
 
-- Write the failing test first. It fails because the behavior is missing.
+- The shell task in each milestone installs the test runner before the first behavior test. That install is a `chore` commit. The milestone file lists those commits.
+- Write the failing behavior test after the runner can execute it. The test fails because the behavior is missing, not because the test command is missing.
 - Then write the code that makes that test pass.
 - Refactor only while tests stay green. Skip the refactor commit when the green code is already clear.
 - One test asserts one behavior.
-- Freeze the clock in any test that depends on the current time.
+
+## Time
+
+Tests must not depend on the machine timezone. A laptop and a GitHub runner can disagree, and Windows does not reliably honor `TZ`.
+
+- Every instant is UTC. Write it as an ISO string ending in `Z`, or build it with `Date.UTC`. Do not use `new Date(year, month, day)` or a timestamp without `Z`. Those follow the machine timezone.
+- Freeze the clock at one UTC instant, such as `2026-06-15T12:00:00.000Z`. Past and future are before and after that instant.
+- A date-only value is a UTC day. The start is `YYYY-MM-DDT00:00:00.000Z`. The end is `YYYY-MM-DDT23:59:59.999Z`.
+- Assert an instant by its ISO string, including a `<time dateTime>` attribute. Do not assert locale-formatted clock text.
 
 ## Commits
 
