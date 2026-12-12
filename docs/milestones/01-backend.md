@@ -327,7 +327,7 @@ Then implement that success path. Mark the booking cancelled with the atomic con
 
 ### 19 — Reject an illegal cancel
 
-Status: open
+Status: closed
 
 Write these failing tests:
 
