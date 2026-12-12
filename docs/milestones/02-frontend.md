@@ -160,7 +160,7 @@ Then implement search on the home page.
 
 ### 06 — Book tickets
 
-Status: open
+Status: closed
 
 Write these failing tests, with the clock frozen:
 
