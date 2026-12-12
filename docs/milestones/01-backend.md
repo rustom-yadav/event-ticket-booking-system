@@ -277,7 +277,7 @@ Each failure stores no booking and leaves `seatsAvailable` as it was.
 
 ### 15 — Reject a past event
 
-Status: open
+Status: closed
 
 A booking is allowed only when `dateTime` is strictly after now. An earlier time, or the same time, has already started and cannot be booked.
 
