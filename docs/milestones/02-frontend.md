@@ -176,7 +176,7 @@ Then implement booking. The disabled button stays visible.
 
 ### 07 — My bookings
 
-Status: open
+Status: closed
 
 Write these failing tests:
 
