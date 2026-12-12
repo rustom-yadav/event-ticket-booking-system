@@ -32,7 +32,7 @@ eventsRouter.post('/', requireAdmin, async (req, res, next) => {
   }
 });
 
-eventsRouter.put('/:id', async (req, res, next) => {
+eventsRouter.put('/:id', requireAdmin, async (req, res, next) => {
   try {
     const parsed = readUpdateEvent(req.body);
     if (!parsed.ok) {
