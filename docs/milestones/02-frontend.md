@@ -219,7 +219,7 @@ Then implement the form and the admin link.
 
 ### 10 — Update an event
 
-Status: open
+Status: closed
 
 Write these failing tests:
 
