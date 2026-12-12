@@ -141,7 +141,7 @@ Then implement login.
 
 ### 04 — Seed an admin
 
-Status: open
+Status: closed
 
 Write these failing tests against the seed function:
 
