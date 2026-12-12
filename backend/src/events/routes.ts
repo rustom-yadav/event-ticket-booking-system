@@ -6,6 +6,7 @@ import { isDuplicateKey } from '../mongo-error.js';
 import { readCreateEvent } from './create-event.js';
 import { toEventResponse } from './event-response.js';
 import { Event } from './event.model.js';
+import { searchFilter } from './search-events.js';
 import { readUpdateEvent } from './update-event.js';
 
 const duplicateCode = 'Event code already exists';
@@ -82,6 +83,19 @@ eventsRouter.delete('/:id', requireAdmin, async (req, res, next) => {
       return;
     }
     res.status(204).send();
+  } catch (error) {
+    next(error);
+  }
+});
+
+eventsRouter.get('/search', async (req, res, next) => {
+  try {
+    const events = await Event.find(
+      searchFilter(req.query as Record<string, unknown>) as Parameters<
+        typeof Event.find
+      >[0],
+    ).sort({ dateTime: 1 });
+    res.status(200).json(events.map((event) => toEventResponse(event)));
   } catch (error) {
     next(error);
   }
