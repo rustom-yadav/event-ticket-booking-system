@@ -304,7 +304,7 @@ Then implement add-seats as one atomic increment. Do not read the count and save
 
 ### 17 — List my bookings
 
-Status: open
+Status: closed
 
 Write these failing tests:
 
