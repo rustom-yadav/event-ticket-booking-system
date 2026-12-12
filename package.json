@@ -6,6 +6,11 @@
     "node": ">=20"
   },
   "scripts": {
+    "dev": "pnpm run -r --no-include-workspace-root --parallel --stream dev",
+    "dev:backend": "pnpm --filter backend dev",
+    "dev:frontend": "pnpm --filter frontend dev",
+    "seed": "pnpm --filter backend seed",
+    "start": "pnpm install && pnpm seed && pnpm dev",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint .",
