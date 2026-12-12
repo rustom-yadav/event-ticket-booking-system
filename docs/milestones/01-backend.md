@@ -238,7 +238,7 @@ Then implement the list.
 
 ### 12 — Search events
 
-Status: open
+Status: closed
 
 Write these failing tests, with the clock frozen:
 
