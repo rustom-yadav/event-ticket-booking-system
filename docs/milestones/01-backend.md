@@ -254,7 +254,7 @@ Then implement search. Register this path before any `/:id` route.
 
 ### 13 — Book tickets
 
-Status: open
+Status: closed
 
 Write one failing test. Freeze the clock on a future event priced at a known amount.
 
