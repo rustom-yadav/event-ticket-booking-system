@@ -1,9 +1,13 @@
 import { Router } from 'express';
 import { requireAdmin } from '../auth/require-admin.js';
 import { requireAuth } from '../auth/require-auth.js';
+import { isDuplicateKey } from '../mongo-error.js';
 import { readCreateEvent } from './create-event.js';
 import { toEventResponse } from './event-response.js';
 import { Event } from './event.model.js';
+import { readUpdateEvent } from './update-event.js';
+
+const duplicateCode = 'Event code already exists';
 
 export const eventsRouter = Router();
 
@@ -19,6 +23,36 @@ eventsRouter.post('/', requireAdmin, async (req, res, next) => {
     const event = await Event.create(parsed.value);
     res.status(201).json(toEventResponse(event));
   } catch (error) {
+    if (isDuplicateKey(error)) {
+      res.status(409).json({ message: duplicateCode });
+      return;
+    }
+    next(error);
+  }
+});
+
+eventsRouter.put('/:id', async (req, res, next) => {
+  try {
+    const parsed = readUpdateEvent(req.body);
+    if (!parsed.ok) {
+      res.status(400).json({ message: parsed.message });
+      return;
+    }
+    const event = await Event.findOneAndUpdate(
+      { _id: req.params.id },
+      { $set: parsed.value },
+      { returnDocument: 'after' },
+    );
+    if (event === null) {
+      res.status(404).json({ message: 'Event not found' });
+      return;
+    }
+    res.status(200).json(toEventResponse(event));
+  } catch (error) {
+    if (isDuplicateKey(error)) {
+      res.status(409).json({ message: duplicateCode });
+      return;
+    }
     next(error);
   }
 });
