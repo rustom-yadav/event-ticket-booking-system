@@ -1,5 +1,6 @@
 import cors from 'cors';
 import express, { type ErrorRequestHandler, type Express } from 'express';
+import { authRouter } from './auth/routes.js';
 import { allowsOrigin } from './config.js';
 
 export const app: Express = express();
@@ -11,6 +12,9 @@ app.use(
     },
   }),
 );
+
+app.use(express.json());
+app.use('/api/auth', authRouter);
 
 app.use((_req, res) => {
   res.status(404).json({ message: 'Not found' });
