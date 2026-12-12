@@ -89,7 +89,7 @@ Create sends `eventCode`, `name`, `venue`, `category`, `dateTime`, `ticketPrice`
 
 ### 01 — App shell
 
-Status: open
+Status: closed
 
 This task has three commits, in this order. Do not write the Sign in test until the test command runs.
 
