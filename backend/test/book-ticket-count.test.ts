@@ -1,7 +1,7 @@
 import jwt from 'jsonwebtoken';
 import mongoose from 'mongoose';
 import request from 'supertest';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { app } from '../src/app.js';
 
 process.env.JWT_SECRET = 'test-secret';
@@ -34,6 +34,15 @@ async function bookingCount(): Promise<number> {
 }
 
 describe('POST /api/events/:id/book ticket count', () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-06-15T12:00:00.000Z'));
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it.each([
     ['zero', 0],
     ['a fraction', 1.5],

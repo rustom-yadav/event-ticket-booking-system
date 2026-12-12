@@ -39,6 +39,13 @@ export async function bookTickets(
   if (event === null) {
     return { ok: false, status: 404, message: 'Event not found' };
   }
+  if (event.dateTime.getTime() <= Date.now()) {
+    return {
+      ok: false,
+      status: 400,
+      message: 'This event has already started',
+    };
+  }
 
   const updated = await Event.findOneAndUpdate(
     { _id: eventId, seatsAvailable: { $gte: tickets } },

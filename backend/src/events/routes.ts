@@ -23,6 +23,7 @@ eventsRouter.post('/', requireAdmin, async (req, res, next) => {
       res.status(400).json({ message: parsed.message });
       return;
     }
+    await Event.init();
     const event = await Event.create(parsed.value);
     res.status(201).json(toEventResponse(event));
   } catch (error) {
@@ -41,6 +42,7 @@ eventsRouter.put('/:id', requireAdmin, async (req, res, next) => {
       res.status(400).json({ message: parsed.message });
       return;
     }
+    await Event.init();
     const event = await Event.findOneAndUpdate(
       { _id: req.params.id },
       { $set: parsed.value },
