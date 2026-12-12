@@ -1,8 +1,9 @@
 import { Router } from 'express';
 import mongoose from 'mongoose';
 import { requireAdmin } from '../auth/require-admin.js';
-import { requireAuth } from '../auth/require-auth.js';
+import { currentUser, requireAuth } from '../auth/require-auth.js';
 import { isDuplicateKey } from '../mongo-error.js';
+import { bookTickets } from './book-tickets.js';
 import { readCreateEvent } from './create-event.js';
 import { toEventResponse } from './event-response.js';
 import { Event } from './event.model.js';
@@ -55,6 +56,23 @@ eventsRouter.put('/:id', requireAdmin, async (req, res, next) => {
       res.status(409).json({ message: duplicateCode });
       return;
     }
+    next(error);
+  }
+});
+
+eventsRouter.post('/:id/book', async (req, res, next) => {
+  try {
+    const result = await bookTickets(
+      currentUser(res).userId,
+      req.params.id,
+      req.body,
+    );
+    if (!result.ok) {
+      res.status(result.status).json({ message: result.message });
+      return;
+    }
+    res.status(201).json(result.booking);
+  } catch (error) {
     next(error);
   }
 });
