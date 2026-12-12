@@ -204,7 +204,7 @@ Then implement cancel.
 
 ### 09 — Create an event
 
-Status: open
+Status: closed
 
 Write these failing tests:
 
