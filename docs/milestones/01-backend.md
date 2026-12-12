@@ -116,7 +116,7 @@ This task has three commits, in this order. Do not write the 404 test until the 
 
 ### 02 — Register
 
-Status: open
+Status: closed
 
 Write these failing tests:
 
