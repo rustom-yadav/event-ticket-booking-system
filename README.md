@@ -46,12 +46,21 @@ Detailed environment variables, Docker/Atlas MongoDB setup, scripts, and trouble
 
 ## Screenshots
 
-> Live screenshots will be embedded here once MongoDB, the backend API, and the frontend dev server are started locally:
->
-> - Sign in & registration screens
-> - Upcoming events dashboard with search/filter controls and ticket booking
-> - My Bookings page showing confirmed/cancelled bookings and cancellation
-> - Admin views: New Event, Edit Event, Delete confirmation, and Add Seats
+### Sign In
+
+![Sign in screen](screenshots/login.png)
+
+### Create Account
+
+![Create account screen](screenshots/register.png)
+
+### Upcoming Events & Search Filters
+
+![Upcoming events dashboard and search filters](screenshots/events.png)
+
+### Admin: New Event
+
+![Admin new event form](screenshots/new-event.png)
 
 ---
 
