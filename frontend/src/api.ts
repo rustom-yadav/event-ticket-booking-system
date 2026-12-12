@@ -124,6 +124,26 @@ export function listEvents(): Promise<TicketEvent[]> {
   return request<TicketEvent[]>('/api/events');
 }
 
+export type Booking = {
+  id: string;
+  userId: string;
+  eventId: string;
+  tickets: number;
+  totalPrice: number;
+  bookedAt: string;
+  status: string;
+  event: {
+    id: string;
+    name: string;
+    venue: string;
+    dateTime: string;
+  } | null;
+};
+
+export function listBookings(): Promise<Booking[]> {
+  return request<Booking[]>('/api/bookings/me');
+}
+
 export type EventFilters = {
   name?: string;
   venue?: string;
