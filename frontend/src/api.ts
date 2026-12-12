@@ -139,6 +139,10 @@ export type EventUpdate = {
   ticketPrice: number;
 };
 
+export function deleteEvent(id: string): Promise<void> {
+  return request<void>(`/api/events/${id}`, { method: 'DELETE' });
+}
+
 export function getEvent(id: string): Promise<TicketEvent> {
   return request<TicketEvent>(`/api/events/${id}`);
 }

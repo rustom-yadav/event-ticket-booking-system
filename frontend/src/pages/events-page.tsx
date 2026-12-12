@@ -200,6 +200,12 @@ export function EventsPage() {
               event={event}
               isAdmin={isAdmin}
               onRefresh={() => runLoad(() => listEvents())}
+              onDeleted={(id) => {
+                setEvents(
+                  (current) =>
+                    current?.filter((item) => item.id !== id) ?? current,
+                );
+              }}
             />
           ))}
         </div>

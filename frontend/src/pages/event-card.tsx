@@ -1,6 +1,6 @@
 import { type FormEvent, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { bookTickets, type TicketEvent } from '../api';
+import { bookTickets, deleteEvent, type TicketEvent } from '../api';
 import { formatUtc } from '../format-utc';
 
 const controlClass =
@@ -13,15 +13,18 @@ function messageFrom(caught: unknown): string {
 export function EventCard({
   event,
   onRefresh,
+  onDeleted,
   isAdmin = false,
 }: {
   event: TicketEvent;
   onRefresh: () => Promise<unknown>;
+  onDeleted: (id: string) => void;
   isAdmin?: boolean;
 }) {
   const [tickets, setTickets] = useState('1');
   const [error, setError] = useState('');
   const [booked, setBooked] = useState(false);
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
   const started = new Date(event.dateTime).getTime() <= Date.now();
   const soldOut = event.seatsAvailable === 0;
 
@@ -47,17 +50,58 @@ export function EventCard({
     }
   }
 
+  async function onConfirmDelete() {
+    setError('');
+    try {
+      await deleteEvent(event.id);
+      onDeleted(event.id);
+    } catch (caught) {
+      setError(messageFrom(caught));
+    }
+  }
+
   return (
     <article className="surface grid gap-2">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <h2 className="font-heading text-2xl font-semibold">{event.name}</h2>
         {isAdmin ? (
-          <Link
-            className="text-sm text-primary"
-            to={`/admin/events/${event.id}/edit`}
-          >
-            Edit
-          </Link>
+          <span className="flex flex-wrap items-center gap-3">
+            <Link
+              className="text-sm text-primary"
+              to={`/admin/events/${event.id}/edit`}
+            >
+              Edit
+            </Link>
+            {confirmingDelete ? (
+              <span className="flex flex-wrap items-center gap-2">
+                <span>Delete this event?</span>
+                <button
+                  className="btn btn-danger"
+                  type="button"
+                  onClick={() => {
+                    void onConfirmDelete();
+                  }}
+                >
+                  Delete
+                </button>
+                <button
+                  className="btn border border-white/20 text-ink"
+                  type="button"
+                  onClick={() => setConfirmingDelete(false)}
+                >
+                  Keep
+                </button>
+              </span>
+            ) : (
+              <button
+                className="text-sm text-danger"
+                type="button"
+                onClick={() => setConfirmingDelete(true)}
+              >
+                Delete
+              </button>
+            )}
+          </span>
         ) : null}
       </div>
       <p className="text-muted">{event.venue}</p>
