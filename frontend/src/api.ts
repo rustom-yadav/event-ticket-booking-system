@@ -112,3 +112,27 @@ export async function request<T>(
 export function listEvents(): Promise<TicketEvent[]> {
   return request<TicketEvent[]>('/api/events');
 }
+
+export type EventFilters = {
+  name?: string;
+  venue?: string;
+  category?: string;
+  from?: string;
+  to?: string;
+  minPrice?: string;
+  maxPrice?: string;
+};
+
+export function searchEvents(filters: EventFilters): Promise<TicketEvent[]> {
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(filters)) {
+    if (value) {
+      params.set(key, value);
+    }
+  }
+
+  const query = params.toString();
+  return request<TicketEvent[]>(
+    `/api/events/search${query ? `?${query}` : ''}`,
+  );
+}
