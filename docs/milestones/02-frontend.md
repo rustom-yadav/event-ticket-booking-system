@@ -114,7 +114,7 @@ Then implement the form. The client checks the empty and short-password cases. A
 
 ### 03 — Sign in and session
 
-Status: open
+Status: closed
 
 Write these failing tests:
 
