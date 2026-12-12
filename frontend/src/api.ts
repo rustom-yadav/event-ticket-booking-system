@@ -109,6 +109,17 @@ export async function request<T>(
   return (await response.json()) as T;
 }
 
+export function bookTickets(
+  eventId: string,
+  tickets: number,
+): Promise<unknown> {
+  return request(`/api/events/${eventId}/book`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ tickets }),
+  });
+}
+
 export function listEvents(): Promise<TicketEvent[]> {
   return request<TicketEvent[]>('/api/events');
 }

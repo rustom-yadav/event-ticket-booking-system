@@ -1,6 +1,6 @@
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { listEvents, searchEvents, type TicketEvent } from '../api';
-import { formatUtc } from '../format-utc';
+import { EventCard } from './event-card';
 
 const controlClass =
   'rounded-md border border-white/15 bg-page px-3 py-2 text-ink';
@@ -46,21 +46,23 @@ export function EventsPage() {
     const id = ++requestSeq.current;
     setError('');
 
-    void next()
+    return next()
       .then((loaded) => {
         if (id === requestSeq.current) {
           setEvents(loaded);
         }
+        return loaded;
       })
       .catch((caught: unknown) => {
         if (id === requestSeq.current) {
           setError(messageFrom(caught));
         }
+        throw caught;
       });
   }
 
   useEffect(() => {
-    runLoad(() => listEvents());
+    void runLoad(() => listEvents()).catch(() => {});
     return () => {
       requestSeq.current += 1;
     };
@@ -68,7 +70,7 @@ export function EventsPage() {
 
   function onSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    runLoad(() =>
+    void runLoad(() =>
       searchEvents({
         name: filters.name.trim(),
         venue: filters.venue.trim(),
@@ -78,12 +80,12 @@ export function EventsPage() {
         minPrice: filters.minPrice.trim(),
         maxPrice: filters.maxPrice.trim(),
       }),
-    );
+    ).catch(() => {});
   }
 
   function onClear() {
     setFilters(emptyFilters);
-    runLoad(() => listEvents());
+    void runLoad(() => listEvents()).catch(() => {});
   }
 
   function setFilter(key: keyof Filters, value: string) {
@@ -191,16 +193,11 @@ export function EventsPage() {
       {events && events.length > 0 ? (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {events.map((event) => (
-            <article key={event.id} className="surface grid gap-2">
-              <h2 className="font-heading text-2xl font-semibold">
-                {event.name}
-              </h2>
-              <p className="text-muted">{event.venue}</p>
-              <p className="text-muted">{event.category}</p>
-              <p>{event.ticketPrice.toFixed(2)}</p>
-              <p>{event.seatsAvailable}</p>
-              <time dateTime={event.dateTime}>{formatUtc(event.dateTime)}</time>
-            </article>
+            <EventCard
+              key={event.id}
+              event={event}
+              onRefresh={() => runLoad(() => listEvents())}
+            />
           ))}
         </div>
       ) : null}

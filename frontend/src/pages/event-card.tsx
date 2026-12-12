@@ -1,0 +1,97 @@
+import { type FormEvent, useState } from 'react';
+import { bookTickets, type TicketEvent } from '../api';
+import { formatUtc } from '../format-utc';
+
+const controlClass =
+  'rounded-md border border-white/15 bg-page px-3 py-2 text-ink';
+
+function messageFrom(caught: unknown): string {
+  return caught instanceof Error ? caught.message : 'Request failed';
+}
+
+export function EventCard({
+  event,
+  onRefresh,
+}: {
+  event: TicketEvent;
+  onRefresh: () => Promise<unknown>;
+}) {
+  const [tickets, setTickets] = useState('1');
+  const [error, setError] = useState('');
+  const [booked, setBooked] = useState(false);
+  const started = new Date(event.dateTime).getTime() <= Date.now();
+  const soldOut = event.seatsAvailable === 0;
+
+  async function onSubmit(formEvent: FormEvent<HTMLFormElement>) {
+    formEvent.preventDefault();
+    const count = Number(tickets);
+    if (!Number.isInteger(count) || count < 1) {
+      setError('Tickets must be a whole number of at least 1');
+      return;
+    }
+    if (count > event.seatsAvailable) {
+      setError('Not enough seats available');
+      return;
+    }
+
+    setError('');
+    try {
+      await bookTickets(event.id, count);
+      await onRefresh();
+      setBooked(true);
+    } catch (caught) {
+      setError(messageFrom(caught));
+    }
+  }
+
+  return (
+    <article className="surface grid gap-2">
+      <h2 className="font-heading text-2xl font-semibold">{event.name}</h2>
+      <p className="text-muted">{event.venue}</p>
+      <p className="text-muted">{event.category}</p>
+      <p>{event.ticketPrice.toFixed(2)}</p>
+      <p>{event.seatsAvailable}</p>
+      <time dateTime={event.dateTime}>{formatUtc(event.dateTime)}</time>
+      {booked ? <p className="text-sm text-confirmed">Booked</p> : null}
+      {error ? (
+        <p role="alert" className="text-sm text-danger">
+          {error}
+        </p>
+      ) : null}
+      {started ? (
+        <button
+          className="btn border border-white/20 text-ink"
+          type="button"
+          disabled
+        >
+          Already started
+        </button>
+      ) : null}
+      {!started && soldOut ? (
+        <button
+          className="btn border border-white/20 text-ink"
+          type="button"
+          disabled
+        >
+          Sold out
+        </button>
+      ) : null}
+      {!started && !soldOut ? (
+        <form className="mt-2 grid gap-3" onSubmit={onSubmit}>
+          <label className="grid gap-2 text-sm font-medium">
+            Tickets
+            <input
+              className={controlClass}
+              inputMode="numeric"
+              value={tickets}
+              onChange={(input) => setTickets(input.target.value)}
+            />
+          </label>
+          <button className="btn btn-primary" type="submit">
+            Book
+          </button>
+        </form>
+      ) : null}
+    </article>
+  );
+}
