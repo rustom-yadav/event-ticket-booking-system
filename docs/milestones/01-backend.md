@@ -163,7 +163,7 @@ Then add the auth middleware and mount it on `/api/events` and `/api/bookings`. 
 
 ### 06 — Create an event
 
-Status: open
+Status: closed
 
 Write these failing tests:
 
