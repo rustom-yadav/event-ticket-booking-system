@@ -51,7 +51,7 @@ function CurrentPath() {
 function renderEvents() {
   localStorage.setItem('token', userToken());
   render(
-    <MemoryRouter initialEntries={['/']}>
+    <MemoryRouter initialEntries={['/events']}>
       <CurrentPath />
       <App />
     </MemoryRouter>,
@@ -203,6 +203,8 @@ describe('event search', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Search' }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Search failed');
-    expect(screen.getByRole('heading', { name: 'Path /' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Path /events' }),
+    ).toBeInTheDocument();
   });
 });

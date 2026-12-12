@@ -51,7 +51,7 @@ function CurrentPath() {
 function renderEvents() {
   localStorage.setItem('token', userToken());
   render(
-    <MemoryRouter initialEntries={['/']}>
+    <MemoryRouter initialEntries={['/events']}>
       <CurrentPath />
       <App />
     </MemoryRouter>,
@@ -111,7 +111,7 @@ describe('upcoming events', () => {
     const names = screen
       .getAllByRole('heading', { level: 2 })
       .map((heading) => heading.textContent)
-      .filter((name) => name !== 'Path /');
+      .filter((name) => name !== 'Path /events');
     expect(names).toEqual(['City Talk', 'Jazz Night']);
   });
 
@@ -131,7 +131,7 @@ describe('upcoming events', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent(
       'Could not load events',
     );
-    expectPath('/');
+    expectPath('/events');
   });
 
   it('hides admin actions from a normal user', async () => {
@@ -140,7 +140,7 @@ describe('upcoming events', () => {
 
     expect(await screen.findByText('Jazz Night')).toBeInTheDocument();
     expect(
-      screen.queryByRole('link', { name: 'New event' }),
+      screen.queryByRole('link', { name: 'Create new event' }),
     ).not.toBeInTheDocument();
     expect(
       screen.queryByRole('button', { name: 'Edit' }),

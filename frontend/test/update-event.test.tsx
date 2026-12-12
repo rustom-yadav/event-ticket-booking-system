@@ -73,13 +73,13 @@ describe('update an event', () => {
   });
 
   it('shows Edit to an admin and sends a normal user home', async () => {
-    renderAt('/', 'admin');
+    renderAt('/events', 'admin');
     expect(
       await screen.findByRole('link', { name: 'Edit' }),
     ).toBeInTheDocument();
 
     cleanup();
-    renderAt('/', 'user');
+    renderAt('/events', 'user');
     expect(await screen.findByText('Jazz Night')).toBeInTheDocument();
     expect(
       screen.queryByRole('link', { name: 'Edit' }),
@@ -114,7 +114,7 @@ describe('update an event', () => {
     );
   });
 
-  it('sends the update without seats and shows the new values at home', async () => {
+  it('sends the update without seats and shows the new values on /events', async () => {
     fetchMock.mockImplementation((url: string, init?: RequestInit) => {
       if (init?.method === 'PUT') {
         return Promise.resolve(jsonResponse(200, updated));
@@ -151,7 +151,9 @@ describe('update an event', () => {
       expect(String(put?.[1].body)).not.toContain('seatsAvailable');
     });
     expect(await screen.findByText('Jazz Late')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Path /' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Path /events' }),
+    ).toBeInTheDocument();
   });
 
   it('shows Event not found when the event is missing', async () => {

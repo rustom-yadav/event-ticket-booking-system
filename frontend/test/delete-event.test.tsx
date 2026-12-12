@@ -35,7 +35,7 @@ function jsonResponse(status: number, body: unknown) {
 function renderHome(role: string) {
   localStorage.setItem('token', tokenFor(role));
   render(
-    <MemoryRouter initialEntries={['/']}>
+    <MemoryRouter initialEntries={['/events']}>
       <App />
     </MemoryRouter>,
   );

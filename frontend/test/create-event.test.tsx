@@ -81,17 +81,17 @@ describe('create an event', () => {
     vi.unstubAllGlobals();
   });
 
-  it('shows New event to an admin and sends a normal user home', async () => {
+  it('shows Create new event to an admin and sends a normal user home', async () => {
     fetchMock.mockResolvedValue(jsonResponse(200, []));
     renderAt('/', 'admin');
     expect(
-      await screen.findByRole('link', { name: 'New event' }),
+      await screen.findByRole('link', { name: 'Create new event' }),
     ).toBeInTheDocument();
 
     cleanup();
     renderAt('/', 'user');
     expect(
-      screen.queryByRole('link', { name: 'New event' }),
+      screen.queryByRole('link', { name: 'Create new event' }),
     ).not.toBeInTheDocument();
 
     cleanup();
@@ -111,7 +111,7 @@ describe('create an event', () => {
     expect(screen.getByLabelText('Seats available')).toBeInTheDocument();
   });
 
-  it('sends the event as UTC and shows it on the home list after 201', async () => {
+  it('sends the event as UTC and shows it on /events after 201', async () => {
     fetchMock.mockImplementation((url: string, init?: RequestInit) => {
       if (init?.method === 'POST') {
         return Promise.resolve(jsonResponse(201, created));
@@ -138,7 +138,9 @@ describe('create an event', () => {
       });
     });
     expect(await screen.findByText('Jazz Night')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Path /' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Path /events' }),
+    ).toBeInTheDocument();
   });
 
   it('shows a clear message and does not call fetch when a required field is empty', () => {

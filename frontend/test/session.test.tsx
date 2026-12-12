@@ -134,8 +134,12 @@ describe('session', () => {
     expect(screen.getByLabelText('Password')).toBeInTheDocument();
   });
 
-  it('sends a logged-out visit to home or bookings back to sign in', () => {
+  it('sends a logged-out visit to home, events, or bookings back to sign in', () => {
     renderAt('/');
+    expectPath('/login');
+
+    cleanup();
+    renderAt('/events');
     expectPath('/login');
 
     cleanup();
@@ -145,7 +149,7 @@ describe('session', () => {
 
   it('removes the token and goes to sign in when logging out', async () => {
     localStorage.setItem('token', tokenFor({ userId: 'user-1', role: 'user' }));
-    renderAt('/');
+    renderAt('/events');
     await waitFor(() => {
       expect(fetchMock.mock.calls.length).toBeGreaterThan(0);
     });
