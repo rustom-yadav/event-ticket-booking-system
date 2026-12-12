@@ -10,6 +10,67 @@ function messageFrom(caught: unknown): string {
   return caught instanceof Error ? caught.message : 'Request failed';
 }
 
+function parseWholeNumber(value: string): number | null {
+  const trimmed = value.trim();
+  if (!trimmed) {
+    return null;
+  }
+  const count = Number(trimmed);
+  return Number.isInteger(count) && count >= 1 ? count : null;
+}
+
+function AdminCardActions({
+  eventId,
+  confirmingDelete,
+  onStartDelete,
+  onCancelDelete,
+  onConfirmDelete,
+}: {
+  eventId: string;
+  confirmingDelete: boolean;
+  onStartDelete: () => void;
+  onCancelDelete: () => void;
+  onConfirmDelete: () => void;
+}) {
+  return (
+    <span className="flex flex-wrap items-center gap-3">
+      <Link
+        className="text-sm text-primary"
+        to={`/admin/events/${eventId}/edit`}
+      >
+        Edit
+      </Link>
+      {confirmingDelete ? (
+        <span className="flex flex-wrap items-center gap-2">
+          <span>Delete this event?</span>
+          <button
+            className="btn btn-danger"
+            type="button"
+            onClick={onConfirmDelete}
+          >
+            Delete
+          </button>
+          <button
+            className="btn border border-white/20 text-ink"
+            type="button"
+            onClick={onCancelDelete}
+          >
+            Keep
+          </button>
+        </span>
+      ) : (
+        <button
+          className="text-sm text-danger"
+          type="button"
+          onClick={onStartDelete}
+        >
+          Delete
+        </button>
+      )}
+    </span>
+  );
+}
+
 export function EventCard({
   event,
   onRefresh,
@@ -33,8 +94,8 @@ export function EventCard({
 
   async function onSubmit(formEvent: FormEvent<HTMLFormElement>) {
     formEvent.preventDefault();
-    const count = Number(tickets);
-    if (!Number.isInteger(count) || count < 1) {
+    const count = parseWholeNumber(tickets);
+    if (count === null) {
       setError('Tickets must be a whole number of at least 1');
       return;
     }
@@ -65,9 +126,8 @@ export function EventCard({
 
   async function onAddSeats(formEvent: FormEvent<HTMLFormElement>) {
     formEvent.preventDefault();
-    const trimmed = seatsToAdd.trim();
-    const count = Number(trimmed);
-    if (!trimmed || !Number.isInteger(count) || count < 1) {
+    const count = parseWholeNumber(seatsToAdd);
+    if (count === null) {
       setError('Seats must be a whole number of at least 1');
       return;
     }
@@ -87,43 +147,15 @@ export function EventCard({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <h2 className="font-heading text-2xl font-semibold">{event.name}</h2>
         {isAdmin ? (
-          <span className="flex flex-wrap items-center gap-3">
-            <Link
-              className="text-sm text-primary"
-              to={`/admin/events/${event.id}/edit`}
-            >
-              Edit
-            </Link>
-            {confirmingDelete ? (
-              <span className="flex flex-wrap items-center gap-2">
-                <span>Delete this event?</span>
-                <button
-                  className="btn btn-danger"
-                  type="button"
-                  onClick={() => {
-                    void onConfirmDelete();
-                  }}
-                >
-                  Delete
-                </button>
-                <button
-                  className="btn border border-white/20 text-ink"
-                  type="button"
-                  onClick={() => setConfirmingDelete(false)}
-                >
-                  Keep
-                </button>
-              </span>
-            ) : (
-              <button
-                className="text-sm text-danger"
-                type="button"
-                onClick={() => setConfirmingDelete(true)}
-              >
-                Delete
-              </button>
-            )}
-          </span>
+          <AdminCardActions
+            eventId={event.id}
+            confirmingDelete={confirmingDelete}
+            onStartDelete={() => setConfirmingDelete(true)}
+            onCancelDelete={() => setConfirmingDelete(false)}
+            onConfirmDelete={() => {
+              void onConfirmDelete();
+            }}
+          />
         ) : null}
       </div>
       <p className="text-muted">{event.venue}</p>
