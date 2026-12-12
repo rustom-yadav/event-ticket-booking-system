@@ -176,7 +176,7 @@ Then implement create. This task does not cover a duplicate event code.
 
 ### 07 — Keep event codes unique
 
-Status: open
+Status: closed
 
 Write these failing tests:
 
