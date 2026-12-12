@@ -200,7 +200,7 @@ Then implement `GET /api/events/:id` only. Do not add search in this task. Task 
 
 ### 09 — Update an event
 
-Status: open
+Status: closed
 
 Write these failing tests:
 
