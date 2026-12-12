@@ -113,8 +113,8 @@ describe('session', () => {
 
     await waitFor(() => {
       expect(localStorage.getItem('token')).toBe(token);
+      expectPath('/');
     });
-    expectPath('/');
   });
 
   it('stays on sign in and stores nothing after a 401', async () => {
