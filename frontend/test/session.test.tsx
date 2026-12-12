@@ -29,6 +29,16 @@ function jsonResponse(status: number, body: unknown) {
   };
 }
 
+function mockLogin(status: number, body: unknown) {
+  fetchMock.mockImplementation((url: string) => {
+    if (String(url).endsWith('/api/auth/login')) {
+      return Promise.resolve(jsonResponse(status, body));
+    }
+
+    return Promise.resolve(jsonResponse(200, []));
+  });
+}
+
 function CurrentPath() {
   const { pathname } = useLocation();
   return <h2>Path {pathname}</h2>;
@@ -71,18 +81,18 @@ describe('session', () => {
   });
 
   it('sends the typed email and password to POST /api/auth/login', async () => {
-    fetchMock.mockResolvedValue(
-      jsonResponse(200, {
-        token: tokenFor({ userId: 'user-1', role: 'user' }),
-      }),
-    );
+    mockLogin(200, {
+      token: tokenFor({ userId: 'user-1', role: 'user' }),
+    });
     renderAt('/login');
     fillLogin();
 
     fireEvent.click(screen.getByRole('button', { name: 'Sign in' }));
 
     await waitFor(() => {
-      expect(fetchMock).toHaveBeenCalledTimes(1);
+      expect(String(fetchMock.mock.calls[0]?.[0])).toBe(
+        'http://localhost:4000/api/auth/login',
+      );
     });
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
     expect(url).toBe('http://localhost:4000/api/auth/login');
@@ -95,7 +105,7 @@ describe('session', () => {
 
   it('stores a 200 token and goes to the home page', async () => {
     const token = tokenFor({ userId: 'user-1', role: 'user' });
-    fetchMock.mockResolvedValue(jsonResponse(200, { token }));
+    mockLogin(200, { token });
     renderAt('/login');
     fillLogin();
 
