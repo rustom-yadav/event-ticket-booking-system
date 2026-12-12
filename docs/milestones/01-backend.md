@@ -317,7 +317,7 @@ Then implement the list.
 
 ### 18 — Cancel a booking
 
-Status: open
+Status: closed
 
 Write one failing test with the clock frozen before the event:
 
