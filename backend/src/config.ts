@@ -41,6 +41,13 @@ export function readConfig(): AppConfig {
   };
 }
 
+export function readJwtConfig(): { jwtSecret: string; jwtExpiresIn: string } {
+  return {
+    jwtSecret: required('JWT_SECRET'),
+    jwtExpiresIn: required('JWT_EXPIRES_IN'),
+  };
+}
+
 export function allowsOrigin(origin: string | undefined): boolean {
   if (origin === undefined) {
     return true;
