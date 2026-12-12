@@ -1,7 +1,9 @@
 import cors from 'cors';
 import express, { type ErrorRequestHandler, type Express } from 'express';
 import { authRouter } from './auth/routes.js';
+import { bookingsRouter } from './bookings/routes.js';
 import { allowsOrigin } from './config.js';
+import { eventsRouter } from './events/routes.js';
 
 export const app: Express = express();
 
@@ -15,6 +17,8 @@ app.use(
 
 app.use(express.json());
 app.use('/api/auth', authRouter);
+app.use('/api/events', eventsRouter);
+app.use('/api/bookings', bookingsRouter);
 
 app.use((_req, res) => {
   res.status(404).json({ message: 'Not found' });
