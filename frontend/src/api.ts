@@ -144,6 +144,10 @@ export function listBookings(): Promise<Booking[]> {
   return request<Booking[]>('/api/bookings/me');
 }
 
+export function cancelBooking(id: string): Promise<Booking> {
+  return request<Booking>(`/api/bookings/${id}/cancel`, { method: 'POST' });
+}
+
 export type EventFilters = {
   name?: string;
   venue?: string;

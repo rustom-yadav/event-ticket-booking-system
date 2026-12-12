@@ -1,6 +1,14 @@
 import { useEffect, useState } from 'react';
-import { listBookings, type Booking } from '../api';
+import { cancelBooking, listBookings, type Booking } from '../api';
 import { formatUtc } from '../format-utc';
+
+function canCancel(booking: Booking): boolean {
+  if (booking.status !== 'confirmed' || booking.event === null) {
+    return false;
+  }
+
+  return new Date(booking.event.dateTime).getTime() > Date.now();
+}
 
 export function BookingsPage() {
   const [bookings, setBookings] = useState<Booking[] | null>(null);
@@ -25,6 +33,22 @@ export function BookingsPage() {
       ignore = true;
     };
   }, []);
+
+  async function onCancel(booking: Booking) {
+    setError('');
+    try {
+      await cancelBooking(booking.id);
+      setBookings((current) =>
+        current
+          ? current.map((item) =>
+              item.id === booking.id ? { ...item, status: 'cancelled' } : item,
+            )
+          : current,
+      );
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : 'Request failed');
+    }
+  }
 
   return (
     <section className="grid gap-6">
@@ -69,6 +93,17 @@ export function BookingsPage() {
               >
                 {booking.status}
               </p>
+              {canCancel(booking) ? (
+                <button
+                  className="btn btn-danger"
+                  type="button"
+                  onClick={() => {
+                    void onCancel(booking);
+                  }}
+                >
+                  Cancel
+                </button>
+              ) : null}
             </article>
           ))}
         </div>
