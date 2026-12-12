@@ -106,7 +106,7 @@ Deleting an event does not delete its bookings.
 
 ### 01 — Backend shell
 
-Status: open
+Status: closed
 
 This task has three commits, in this order. Do not write the 404 test until the test command runs.
 
