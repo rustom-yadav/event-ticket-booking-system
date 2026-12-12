@@ -152,7 +152,7 @@ Then implement `seed`. The script reads those two environment variables. A secon
 
 ### 05 — Require a token
 
-Status: open
+Status: closed
 
 Write these failing tests:
 
