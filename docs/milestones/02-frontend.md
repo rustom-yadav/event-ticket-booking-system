@@ -191,7 +191,7 @@ Then implement the page. Do not add cancel yet.
 
 ### 08 — Cancel a booking
 
-Status: open
+Status: closed
 
 Write these failing tests, with the clock frozen:
 
