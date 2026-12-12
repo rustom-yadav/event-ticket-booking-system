@@ -130,7 +130,7 @@ Then implement login, the auth state, protected routes, and logout. Read `role` 
 
 ### 04 — Upcoming events
 
-Status: open
+Status: closed
 
 Write these failing tests:
 
