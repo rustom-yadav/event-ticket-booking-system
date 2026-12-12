@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import mongoose from 'mongoose';
 import { requireAdmin } from '../auth/require-admin.js';
 import { requireAuth } from '../auth/require-auth.js';
 import { isDuplicateKey } from '../mongo-error.js';
@@ -53,6 +54,24 @@ eventsRouter.put('/:id', async (req, res, next) => {
       res.status(409).json({ message: duplicateCode });
       return;
     }
+    next(error);
+  }
+});
+
+eventsRouter.get('/:id', async (req, res, next) => {
+  try {
+    const id = req.params.id;
+    if (!mongoose.isValidObjectId(id)) {
+      res.status(404).json({ message: 'Event not found' });
+      return;
+    }
+    const event = await Event.findById(id);
+    if (event === null) {
+      res.status(404).json({ message: 'Event not found' });
+      return;
+    }
+    res.status(200).json(toEventResponse(event));
+  } catch (error) {
     next(error);
   }
 });
