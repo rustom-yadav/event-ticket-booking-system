@@ -130,7 +130,7 @@ Then implement register. Enforce the unique email with the index, not a find bef
 
 ### 03 — Login
 
-Status: open
+Status: closed
 
 Write these failing tests:
 
