@@ -1,4 +1,23 @@
+import { clearToken, readSession } from './session';
+
 const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:4000';
+
+let onUnauthorized = () => {};
+
+export function setUnauthorizedHandler(handler: () => void) {
+  onUnauthorized = handler;
+}
+
+export type TicketEvent = {
+  id: string;
+  eventCode: string;
+  name: string;
+  venue: string;
+  category: string;
+  dateTime: string;
+  ticketPrice: number;
+  seatsAvailable: number;
+};
 
 type ErrorBody = {
   message?: string;
@@ -56,4 +75,40 @@ export async function loginAccount(body: {
   }
 
   return payload.token;
+}
+
+export async function request<T>(
+  path: string,
+  init: RequestInit = {},
+): Promise<T> {
+  const session = readSession();
+  const headers: Record<string, string> = {};
+  if (session) {
+    headers.Authorization = `Bearer ${session.token}`;
+  }
+
+  const response = await fetch(`${apiUrl}${path}`, {
+    ...init,
+    headers: { ...headers, ...(init.headers as Record<string, string>) },
+  });
+
+  if (response.status === 401) {
+    clearToken();
+    onUnauthorized();
+    return new Promise(() => {});
+  }
+
+  if (!response.ok) {
+    throw new ApiError(response.status, await errorMessage(response));
+  }
+
+  if (response.status === 204) {
+    return undefined as T;
+  }
+
+  return (await response.json()) as T;
+}
+
+export function listEvents(): Promise<TicketEvent[]> {
+  return request<TicketEvent[]>('/api/events');
 }

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
+import { setUnauthorizedHandler } from './api';
 import { BookingsPage } from './pages/bookings-page';
 import { EventsPage } from './pages/events-page';
 import { LoginPage } from './pages/login-page';
@@ -16,6 +17,10 @@ function PrivatePage({ children }: { children: ReactNode }) {
 
 export function App() {
   const navigate = useNavigate();
+  setUnauthorizedHandler(() => {
+    clearToken();
+    navigate('/login', { replace: true });
+  });
   const session = readSession();
 
   function logOut() {

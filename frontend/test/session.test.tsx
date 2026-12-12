@@ -143,15 +143,19 @@ describe('session', () => {
     expectPath('/login');
   });
 
-  it('removes the token and goes to sign in when logging out', () => {
+  it('removes the token and goes to sign in when logging out', async () => {
     localStorage.setItem('token', tokenFor({ userId: 'user-1', role: 'user' }));
     renderAt('/');
+    await waitFor(() => {
+      expect(fetchMock.mock.calls.length).toBeGreaterThan(0);
+    });
+    const callsBeforeLogout = fetchMock.mock.calls.length;
 
     fireEvent.click(screen.getByRole('button', { name: 'Log out' }));
 
     expect(localStorage.getItem('token')).toBeNull();
     expectPath('/login');
-    expect(fetchMock).not.toHaveBeenCalled();
+    expect(fetchMock).toHaveBeenCalledTimes(callsBeforeLogout);
   });
 
   it('keeps Events and My bookings after refresh for a user token', () => {
