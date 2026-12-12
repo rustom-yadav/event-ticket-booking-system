@@ -214,7 +214,7 @@ Then implement update, still rejecting a duplicate code from task 07. Set only t
 
 ### 10 — Delete an event
 
-Status: open
+Status: closed
 
 Write these failing tests:
 
