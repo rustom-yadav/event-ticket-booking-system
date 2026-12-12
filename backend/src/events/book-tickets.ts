@@ -19,7 +19,11 @@ export async function bookTickets(
     typeof body === 'object' && body !== null && 'tickets' in body
       ? body.tickets
       : undefined;
-  if (typeof tickets !== 'number') {
+  if (
+    typeof tickets !== 'number' ||
+    !Number.isInteger(tickets) ||
+    tickets < 1
+  ) {
     return {
       ok: false,
       status: 400,
