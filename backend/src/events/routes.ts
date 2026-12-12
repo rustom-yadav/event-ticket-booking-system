@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 import { requireAdmin } from '../auth/require-admin.js';
 import { currentUser, requireAuth } from '../auth/require-auth.js';
 import { isDuplicateKey } from '../mongo-error.js';
+import { addSeats } from './add-seats.js';
 import { bookTickets } from './book-tickets.js';
 import { readCreateEvent } from './create-event.js';
 import { toEventResponse } from './event-response.js';
@@ -58,6 +59,19 @@ eventsRouter.put('/:id', requireAdmin, async (req, res, next) => {
       res.status(409).json({ message: duplicateCode });
       return;
     }
+    next(error);
+  }
+});
+
+eventsRouter.post('/:id/add-seats', requireAdmin, async (req, res, next) => {
+  try {
+    const result = await addSeats(req.params.id, req.body);
+    if (!result.ok) {
+      res.status(result.status).json({ message: result.message });
+      return;
+    }
+    res.status(200).json(result.event);
+  } catch (error) {
     next(error);
   }
 });
