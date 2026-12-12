@@ -249,7 +249,7 @@ Then implement delete.
 
 ### 12 — Add seats
 
-Status: open
+Status: closed
 
 Write these failing tests:
 
