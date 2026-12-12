@@ -58,6 +58,24 @@ eventsRouter.put('/:id', requireAdmin, async (req, res, next) => {
   }
 });
 
+eventsRouter.delete('/:id', requireAdmin, async (req, res, next) => {
+  try {
+    const id = req.params.id;
+    if (!mongoose.isValidObjectId(id)) {
+      res.status(404).json({ message: 'Event not found' });
+      return;
+    }
+    const event = await Event.findByIdAndDelete(id);
+    if (event === null) {
+      res.status(404).json({ message: 'Event not found' });
+      return;
+    }
+    res.status(204).send();
+  } catch (error) {
+    next(error);
+  }
+});
+
 eventsRouter.get('/:id', async (req, res, next) => {
   try {
     const id = req.params.id;
