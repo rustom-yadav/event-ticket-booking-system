@@ -3,7 +3,9 @@ packages:
   - frontend
 
 allowBuilds:
+  bcrypt: true
   esbuild: true
+  mongodb-memory-server: true
 
 catalog:
   typescript: ~6.0.3
