@@ -188,7 +188,7 @@ The update body is the update fields, including this event's own code, and it do
 
 ### 08 — Read one event
 
-Status: open
+Status: closed
 
 Write these failing tests:
 
