@@ -19,6 +19,14 @@ How to write and commit code. The task loop is in [AGENTS.md](../AGENTS.md). Pro
 - Reject invalid input with a clear error and leave stored data unchanged.
 - Stay inside the current task. Further endpoints, screens, and abstractions belong to the task that asks for them.
 
+## Lint
+
+Prettier formats the workspace. ESLint checks `backend/` and `frontend/` from the root config. ESLint does not format.
+
+- Run `pnpm lint` to check. Run `pnpm format` to write formatting.
+- `eslint-config-prettier` is last in `eslint.config.mjs`. It turns off rules that fight Prettier.
+- Do not add `eslint-plugin-prettier`.
+
 ## Tests
 
 Backend behavior and frontend behavior are each committed red, then green, then refactor when a refactor is needed.
