@@ -226,7 +226,7 @@ Then implement delete. Leave existing bookings in place. A booking whose seat up
 
 ### 11 — List upcoming events
 
-Status: open
+Status: closed
 
 Write these failing tests, with the clock frozen:
 
