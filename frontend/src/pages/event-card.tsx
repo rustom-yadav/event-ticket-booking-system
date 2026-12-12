@@ -1,6 +1,6 @@
 import { type FormEvent, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { bookTickets, deleteEvent, type TicketEvent } from '../api';
+import { addSeats, bookTickets, deleteEvent, type TicketEvent } from '../api';
 import { formatUtc } from '../format-utc';
 
 const controlClass =
@@ -13,15 +13,18 @@ function messageFrom(caught: unknown): string {
 export function EventCard({
   event,
   onRefresh,
+  onUpdated,
   onDeleted,
   isAdmin = false,
 }: {
   event: TicketEvent;
   onRefresh: () => Promise<unknown>;
+  onUpdated: (event: TicketEvent) => void;
   onDeleted: (id: string) => void;
   isAdmin?: boolean;
 }) {
   const [tickets, setTickets] = useState('1');
+  const [seatsToAdd, setSeatsToAdd] = useState('');
   const [error, setError] = useState('');
   const [booked, setBooked] = useState(false);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
@@ -55,6 +58,25 @@ export function EventCard({
     try {
       await deleteEvent(event.id);
       onDeleted(event.id);
+    } catch (caught) {
+      setError(messageFrom(caught));
+    }
+  }
+
+  async function onAddSeats(formEvent: FormEvent<HTMLFormElement>) {
+    formEvent.preventDefault();
+    const trimmed = seatsToAdd.trim();
+    const count = Number(trimmed);
+    if (!trimmed || !Number.isInteger(count) || count < 1) {
+      setError('Seats must be a whole number of at least 1');
+      return;
+    }
+
+    setError('');
+    try {
+      const updated = await addSeats(event.id, count);
+      onUpdated(updated);
+      setSeatsToAdd('');
     } catch (caught) {
       setError(messageFrom(caught));
     }
@@ -146,6 +168,25 @@ export function EventCard({
           </label>
           <button className="btn btn-primary" type="submit">
             Book
+          </button>
+        </form>
+      ) : null}
+      {isAdmin ? (
+        <form
+          className="mt-2 grid gap-3 border-t border-white/10 pt-3"
+          onSubmit={onAddSeats}
+        >
+          <label className="grid gap-2 text-sm font-medium">
+            Add seats
+            <input
+              className={controlClass}
+              inputMode="numeric"
+              value={seatsToAdd}
+              onChange={(input) => setSeatsToAdd(input.target.value)}
+            />
+          </label>
+          <button className="btn border border-white/20 text-ink" type="submit">
+            Add seats
           </button>
         </form>
       ) : null}

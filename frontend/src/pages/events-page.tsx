@@ -200,6 +200,14 @@ export function EventsPage() {
               event={event}
               isAdmin={isAdmin}
               onRefresh={() => runLoad(() => listEvents())}
+              onUpdated={(updated) => {
+                setEvents(
+                  (current) =>
+                    current?.map((item) =>
+                      item.id === updated.id ? updated : item,
+                    ) ?? current,
+                );
+              }}
               onDeleted={(id) => {
                 setEvents(
                   (current) =>

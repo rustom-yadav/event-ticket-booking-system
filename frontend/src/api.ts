@@ -120,6 +120,14 @@ export function bookTickets(
   });
 }
 
+export function addSeats(eventId: string, seats: number): Promise<TicketEvent> {
+  return request<TicketEvent>(`/api/events/${eventId}/add-seats`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ seats }),
+  });
+}
+
 export type NewEvent = {
   eventCode: string;
   name: string;
