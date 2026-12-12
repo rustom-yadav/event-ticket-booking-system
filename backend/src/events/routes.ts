@@ -58,6 +58,17 @@ eventsRouter.put('/:id', requireAdmin, async (req, res, next) => {
   }
 });
 
+eventsRouter.get('/', async (req, res, next) => {
+  try {
+    const events = await Event.find({ dateTime: { $gt: new Date() } }).sort({
+      dateTime: 1,
+    });
+    res.status(200).json(events.map((event) => toEventResponse(event)));
+  } catch (error) {
+    next(error);
+  }
+});
+
 eventsRouter.delete('/:id', requireAdmin, async (req, res, next) => {
   try {
     const id = req.params.id;
