@@ -291,7 +291,7 @@ Then reject the booking before the seat update. A later event is not rejected by
 
 ### 16 — Add seats
 
-Status: open
+Status: closed
 
 Write these failing tests:
 
