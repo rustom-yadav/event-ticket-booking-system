@@ -145,7 +145,7 @@ Then implement the home list. Do not add booking controls yet.
 
 ### 05 — Search and filters
 
-Status: open
+Status: closed
 
 Write these failing tests:
 
