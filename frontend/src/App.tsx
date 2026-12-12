@@ -4,12 +4,25 @@ import { setUnauthorizedHandler } from './api';
 import { BookingsPage } from './pages/bookings-page';
 import { EventsPage } from './pages/events-page';
 import { LoginPage } from './pages/login-page';
+import { NewEventPage } from './pages/new-event-page';
 import { RegisterPage } from './pages/register-page';
 import { clearToken, readSession } from './session';
 
 function PrivatePage({ children }: { children: ReactNode }) {
   if (!readSession()) {
     return <Navigate to="/login" replace />;
+  }
+
+  return children;
+}
+
+function AdminPage({ children }: { children: ReactNode }) {
+  const session = readSession();
+  if (!session) {
+    return <Navigate to="/login" replace />;
+  }
+  if (session.role !== 'admin') {
+    return <Navigate to="/" replace />;
   }
 
   return children;
@@ -47,6 +60,11 @@ export function App() {
                 <Link className="text-muted" to="/bookings">
                   My bookings
                 </Link>
+                {session.role === 'admin' ? (
+                  <Link className="text-muted" to="/admin/events/new">
+                    New event
+                  </Link>
+                ) : null}
                 <button
                   className="bg-transparent p-0 text-muted"
                   type="button"
@@ -86,6 +104,14 @@ export function App() {
               <PrivatePage>
                 <BookingsPage />
               </PrivatePage>
+            }
+          />
+          <Route
+            path="/admin/events/new"
+            element={
+              <AdminPage>
+                <NewEventPage />
+              </AdminPage>
             }
           />
         </Routes>

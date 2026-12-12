@@ -120,6 +120,24 @@ export function bookTickets(
   });
 }
 
+export type NewEvent = {
+  eventCode: string;
+  name: string;
+  venue: string;
+  category: string;
+  dateTime: string;
+  ticketPrice: number;
+  seatsAvailable: number;
+};
+
+export function createEvent(body: NewEvent): Promise<TicketEvent> {
+  return request<TicketEvent>('/api/events', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+}
+
 export function listEvents(): Promise<TicketEvent[]> {
   return request<TicketEvent[]>('/api/events');
 }
