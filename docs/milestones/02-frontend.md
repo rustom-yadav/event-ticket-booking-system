@@ -235,7 +235,7 @@ Then implement update. Do not pass the event through router state.
 
 ### 11 — Delete an event
 
-Status: open
+Status: closed
 
 Write these failing tests:
 
