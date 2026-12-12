@@ -99,7 +99,7 @@ This task has three commits, in this order. Do not write the Sign in test until 
 
 ### 02 — Register
 
-Status: open
+Status: closed
 
 Write these failing tests:
 
