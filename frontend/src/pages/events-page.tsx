@@ -1,5 +1,6 @@
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { listEvents, searchEvents, type TicketEvent } from '../api';
+import { readSession } from '../session';
 import { EventCard } from './event-card';
 
 const controlClass =
@@ -41,6 +42,7 @@ export function EventsPage() {
   const [error, setError] = useState('');
   const [filters, setFilters] = useState<Filters>(emptyFilters);
   const requestSeq = useRef(0);
+  const isAdmin = readSession()?.role === 'admin';
 
   function runLoad(next: () => Promise<TicketEvent[]>) {
     const id = ++requestSeq.current;
@@ -196,6 +198,7 @@ export function EventsPage() {
             <EventCard
               key={event.id}
               event={event}
+              isAdmin={isAdmin}
               onRefresh={() => runLoad(() => listEvents())}
             />
           ))}

@@ -1,4 +1,5 @@
 import { type FormEvent, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { bookTickets, type TicketEvent } from '../api';
 import { formatUtc } from '../format-utc';
 
@@ -12,9 +13,11 @@ function messageFrom(caught: unknown): string {
 export function EventCard({
   event,
   onRefresh,
+  isAdmin = false,
 }: {
   event: TicketEvent;
   onRefresh: () => Promise<unknown>;
+  isAdmin?: boolean;
 }) {
   const [tickets, setTickets] = useState('1');
   const [error, setError] = useState('');
@@ -46,7 +49,17 @@ export function EventCard({
 
   return (
     <article className="surface grid gap-2">
-      <h2 className="font-heading text-2xl font-semibold">{event.name}</h2>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <h2 className="font-heading text-2xl font-semibold">{event.name}</h2>
+        {isAdmin ? (
+          <Link
+            className="text-sm text-primary"
+            to={`/admin/events/${event.id}/edit`}
+          >
+            Edit
+          </Link>
+        ) : null}
+      </div>
       <p className="text-muted">{event.venue}</p>
       <p className="text-muted">{event.category}</p>
       <p>{event.ticketPrice.toFixed(2)}</p>

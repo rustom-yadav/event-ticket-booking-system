@@ -130,6 +130,30 @@ export type NewEvent = {
   seatsAvailable: number;
 };
 
+export type EventUpdate = {
+  eventCode: string;
+  name: string;
+  venue: string;
+  category: string;
+  dateTime: string;
+  ticketPrice: number;
+};
+
+export function getEvent(id: string): Promise<TicketEvent> {
+  return request<TicketEvent>(`/api/events/${id}`);
+}
+
+export function updateEvent(
+  id: string,
+  body: EventUpdate,
+): Promise<TicketEvent> {
+  return request<TicketEvent>(`/api/events/${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+}
+
 export function createEvent(body: NewEvent): Promise<TicketEvent> {
   return request<TicketEvent>('/api/events', {
     method: 'POST',

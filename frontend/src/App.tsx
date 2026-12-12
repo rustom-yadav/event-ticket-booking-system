@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Link, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 import { setUnauthorizedHandler } from './api';
 import { BookingsPage } from './pages/bookings-page';
+import { EditEventPage } from './pages/edit-event-page';
 import { EventsPage } from './pages/events-page';
 import { LoginPage } from './pages/login-page';
 import { NewEventPage } from './pages/new-event-page';
@@ -104,6 +105,14 @@ export function App() {
               <PrivatePage>
                 <BookingsPage />
               </PrivatePage>
+            }
+          />
+          <Route
+            path="/admin/events/:id/edit"
+            element={
+              <AdminPage>
+                <EditEventPage />
+              </AdminPage>
             }
           />
           <Route
