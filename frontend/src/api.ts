@@ -2,23 +2,58 @@ const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:4000';
 
 type ErrorBody = {
   message?: string;
+  token?: string;
 };
+
+export class ApiError extends Error {
+  readonly status: number;
+
+  constructor(status: number, message: string) {
+    super(message);
+    this.name = 'ApiError';
+    this.status = status;
+  }
+}
+
+async function postJson(path: string, body: unknown): Promise<Response> {
+  return fetch(`${apiUrl}${path}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+}
+
+async function errorMessage(response: Response): Promise<string> {
+  const payload = (await response.json().catch(() => ({}))) as ErrorBody;
+  return payload.message || 'Request failed';
+}
 
 export async function registerAccount(body: {
   name: string;
   email: string;
   password: string;
 }): Promise<void> {
-  const response = await fetch(`${apiUrl}/api/auth/register`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  });
-
+  const response = await postJson('/api/auth/register', body);
   if (response.ok) {
     return;
   }
 
+  throw new ApiError(response.status, await errorMessage(response));
+}
+
+export async function loginAccount(body: {
+  email: string;
+  password: string;
+}): Promise<string> {
+  const response = await postJson('/api/auth/login', body);
+  if (response.status === 401) {
+    throw new ApiError(401, 'Invalid email or password');
+  }
+
   const payload = (await response.json().catch(() => ({}))) as ErrorBody;
-  throw new Error(payload.message || 'Request failed');
+  if (!response.ok || !payload.token) {
+    throw new ApiError(response.status, payload.message || 'Request failed');
+  }
+
+  return payload.token;
 }
