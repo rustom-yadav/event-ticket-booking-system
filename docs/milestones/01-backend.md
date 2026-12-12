@@ -265,7 +265,7 @@ Then implement the success path with that atomic conditional update. Write the b
 
 ### 14 — Reject a bad ticket count
 
-Status: open
+Status: closed
 
 Write these failing tests:
 
