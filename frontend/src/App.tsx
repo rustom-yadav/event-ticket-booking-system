@@ -1,13 +1,27 @@
 import type { ReactNode } from 'react';
-import { Link, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
+import {
+  Link,
+  NavLink,
+  Navigate,
+  Route,
+  Routes,
+  useNavigate,
+} from 'react-router-dom';
 import { setUnauthorizedHandler } from './api';
 import { BookingsPage } from './pages/bookings-page';
 import { EditEventPage } from './pages/edit-event-page';
 import { EventsPage } from './pages/events-page';
+import { HomePage } from './pages/home-page';
 import { LoginPage } from './pages/login-page';
 import { NewEventPage } from './pages/new-event-page';
 import { RegisterPage } from './pages/register-page';
 import { clearToken, readSession } from './session';
+
+function navLinkClass({ isActive }: { isActive: boolean }) {
+  return isActive
+    ? 'font-medium text-ink transition-colors'
+    : 'text-muted transition-colors hover:text-ink';
+}
 
 function PrivatePage({ children }: { children: ReactNode }) {
   if (!readSession()) {
@@ -50,24 +64,35 @@ export function App() {
             id="site-title"
             className="font-heading text-2xl font-semibold tracking-tight"
           >
-            Event tickets
+            <Link
+              className="text-ink transition-colors hover:text-primary"
+              to={session ? '/' : '/login'}
+            >
+              Event tickets
+            </Link>
           </p>
           <nav className="flex flex-wrap items-center gap-4 text-sm">
             {session ? (
               <>
-                <Link className="text-muted" to="/">
-                  Events
-                </Link>
-                <Link className="text-muted" to="/bookings">
-                  My bookings
-                </Link>
                 {session.role === 'admin' ? (
-                  <Link className="text-muted" to="/admin/events/new">
-                    New event
+                  <Link
+                    className="rounded-md bg-primary px-3 py-1.5 font-semibold text-[#1a1408] transition-opacity hover:opacity-90"
+                    to="/admin/events/new"
+                  >
+                    Create new event
                   </Link>
                 ) : null}
+                <NavLink className={navLinkClass} end to="/">
+                  Home
+                </NavLink>
+                <NavLink className={navLinkClass} to="/events">
+                  Events
+                </NavLink>
+                <NavLink className={navLinkClass} to="/bookings">
+                  My bookings
+                </NavLink>
                 <button
-                  className="bg-transparent p-0 text-muted"
+                  className="cursor-pointer bg-transparent p-0 text-muted transition-colors hover:text-ink"
                   type="button"
                   onClick={logOut}
                 >
@@ -76,12 +101,12 @@ export function App() {
               </>
             ) : (
               <>
-                <Link className="text-muted" to="/login">
+                <NavLink className={navLinkClass} to="/login">
                   Sign in
-                </Link>
-                <Link className="text-muted" to="/register">
+                </NavLink>
+                <NavLink className={navLinkClass} to="/register">
                   Create account
-                </Link>
+                </NavLink>
               </>
             )}
           </nav>
@@ -93,6 +118,14 @@ export function App() {
           <Route path="/register" element={<RegisterPage />} />
           <Route
             path="/"
+            element={
+              <PrivatePage>
+                <HomePage />
+              </PrivatePage>
+            }
+          />
+          <Route
+            path="/events"
             element={
               <PrivatePage>
                 <EventsPage />

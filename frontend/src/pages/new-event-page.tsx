@@ -53,7 +53,7 @@ export function NewEventPage() {
         ticketPrice: Number(ticketPrice),
         seatsAvailable: Number(seatsAvailable),
       });
-      navigate('/');
+      navigate('/events');
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Request failed');
     }

@@ -84,7 +84,7 @@ export function EditEventPage() {
         dateTime: utcDateTime,
         ticketPrice: Number(ticketPrice),
       });
-      navigate('/');
+      navigate('/events');
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Request failed');
     }
