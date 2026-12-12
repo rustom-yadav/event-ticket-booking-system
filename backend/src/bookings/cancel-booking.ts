@@ -15,13 +15,38 @@ export async function cancelBooking(
     return { ok: false, status: 404, message: 'Booking not found' };
   }
 
+  const existing = await Booking.findById(bookingId);
+  if (existing === null) {
+    return { ok: false, status: 404, message: 'Booking not found' };
+  }
+  if (existing.userId !== userId) {
+    return {
+      ok: false,
+      status: 403,
+      message: 'You can only cancel your own booking',
+    };
+  }
+
+  const currentEvent = await Event.findById(existing.eventId);
+  if (currentEvent !== null && currentEvent.dateTime.getTime() <= Date.now()) {
+    return {
+      ok: false,
+      status: 400,
+      message: 'This event has already started',
+    };
+  }
+
   const cancelled = await Booking.findOneAndUpdate(
     { _id: bookingId, userId, status: 'confirmed' },
     { $set: { status: 'cancelled' } },
     { returnDocument: 'after' },
   );
   if (cancelled === null) {
-    return { ok: false, status: 404, message: 'Booking not found' };
+    return {
+      ok: false,
+      status: 400,
+      message: 'This booking is already cancelled',
+    };
   }
 
   await Event.updateOne(
