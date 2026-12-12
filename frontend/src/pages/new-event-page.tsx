@@ -2,9 +2,6 @@ import { type FormEvent, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { createEvent } from '../api';
 
-const controlClass =
-  'rounded-md border border-white/15 bg-page px-3 py-2 text-ink';
-
 const categories = ['concert', 'conference', 'sports', 'theatre'] as const;
 
 const requiredMessage =
@@ -69,7 +66,7 @@ export function NewEventPage() {
         <label className="grid gap-2 text-sm font-medium">
           Event code
           <input
-            className={controlClass}
+            className="control"
             value={eventCode}
             onChange={(input) => setEventCode(input.target.value)}
           />
@@ -77,7 +74,7 @@ export function NewEventPage() {
         <label className="grid gap-2 text-sm font-medium">
           Name
           <input
-            className={controlClass}
+            className="control"
             value={name}
             onChange={(input) => setName(input.target.value)}
           />
@@ -85,7 +82,7 @@ export function NewEventPage() {
         <label className="grid gap-2 text-sm font-medium">
           Venue
           <input
-            className={controlClass}
+            className="control"
             value={venue}
             onChange={(input) => setVenue(input.target.value)}
           />
@@ -93,7 +90,7 @@ export function NewEventPage() {
         <label className="grid gap-2 text-sm font-medium">
           Category
           <select
-            className={controlClass}
+            className="control"
             value={category}
             onChange={(input) => setCategory(input.target.value)}
           >
@@ -108,7 +105,7 @@ export function NewEventPage() {
         <label className="grid gap-2 text-sm font-medium">
           Date and time
           <input
-            className={controlClass}
+            className="control"
             type="datetime-local"
             value={dateTime}
             onChange={(input) => setDateTime(input.target.value)}
@@ -117,7 +114,7 @@ export function NewEventPage() {
         <label className="grid gap-2 text-sm font-medium">
           Ticket price
           <input
-            className={controlClass}
+            className="control"
             inputMode="decimal"
             value={ticketPrice}
             onChange={(input) => setTicketPrice(input.target.value)}
@@ -126,7 +123,7 @@ export function NewEventPage() {
         <label className="grid gap-2 text-sm font-medium">
           Seats available
           <input
-            className={controlClass}
+            className="control"
             inputMode="numeric"
             value={seatsAvailable}
             onChange={(input) => setSeatsAvailable(input.target.value)}

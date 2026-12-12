@@ -3,9 +3,6 @@ import { Link } from 'react-router-dom';
 import { addSeats, bookTickets, deleteEvent, type TicketEvent } from '../api';
 import { formatUtc } from '../format-utc';
 
-const controlClass =
-  'rounded-md border border-white/15 bg-page px-3 py-2 text-ink';
-
 function messageFrom(caught: unknown): string {
   return caught instanceof Error ? caught.message : 'Request failed';
 }
@@ -192,7 +189,7 @@ export function EventCard({
           <label className="grid gap-2 text-sm font-medium">
             Tickets
             <input
-              className={controlClass}
+              className="control"
               inputMode="numeric"
               value={tickets}
               onChange={(input) => setTickets(input.target.value)}
@@ -211,7 +208,7 @@ export function EventCard({
           <label className="grid gap-2 text-sm font-medium">
             Add seats
             <input
-              className={controlClass}
+              className="control"
               inputMode="numeric"
               value={seatsToAdd}
               onChange={(input) => setSeatsToAdd(input.target.value)}

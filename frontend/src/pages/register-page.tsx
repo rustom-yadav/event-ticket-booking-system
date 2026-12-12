@@ -2,9 +2,6 @@ import { type FormEvent, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { registerAccount } from '../api';
 
-const controlClass =
-  'rounded-md border border-white/15 bg-page px-3 py-2 text-ink';
-
 export function RegisterPage() {
   const navigate = useNavigate();
   const [name, setName] = useState('');
@@ -45,7 +42,7 @@ export function RegisterPage() {
         <label className="grid gap-2 text-sm font-medium">
           Name
           <input
-            className={controlClass}
+            className="control"
             autoComplete="name"
             value={name}
             onChange={(event) => setName(event.target.value)}
@@ -54,7 +51,7 @@ export function RegisterPage() {
         <label className="grid gap-2 text-sm font-medium">
           Email
           <input
-            className={controlClass}
+            className="control"
             type="email"
             autoComplete="email"
             value={email}
@@ -64,7 +61,7 @@ export function RegisterPage() {
         <label className="grid gap-2 text-sm font-medium">
           Password
           <input
-            className={controlClass}
+            className="control"
             type="password"
             autoComplete="new-password"
             value={password}

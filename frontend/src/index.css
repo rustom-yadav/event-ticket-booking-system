@@ -15,11 +15,69 @@
   --color-confirmed: #3dbe8a;
 }
 
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+}
+
 @layer components {
   .surface {
     border-radius: 0.75rem;
     background: var(--color-card);
     padding: 1.5rem;
+  }
+
+  .control {
+    min-width: 0;
+    width: 100%;
+    border-radius: 0.5rem;
+    border: 1px solid #435675;
+    background-color: #263347;
+    color: var(--color-ink);
+    color-scheme: dark;
+    padding: 0.5625rem 0.75rem;
+    line-height: 1.4;
+    transition:
+      border-color 150ms ease,
+      box-shadow 150ms ease,
+      background-color 150ms ease;
+  }
+
+  .control::placeholder {
+    color: var(--color-muted);
+  }
+
+  .control:hover:not(:disabled) {
+    border-color: #566d91;
+    background-color: #2b3a52;
+  }
+
+  .control:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    background-color: #2d3d55;
+    box-shadow: 0 0 0 3px rgb(232 168 56 / 0.28);
+  }
+
+  .control:disabled {
+    cursor: not-allowed;
+    border-color: #334155;
+    background-color: #1e293b;
+    color: #8592a6;
+  }
+
+  .control option {
+    background-color: #1f2b3d;
+    color: var(--color-ink);
+  }
+
+  .control:-webkit-autofill,
+  .control:-webkit-autofill:hover,
+  .control:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--color-ink);
+    -webkit-box-shadow: 0 0 0 1000px #263347 inset;
+    caret-color: var(--color-ink);
   }
 
   .btn {

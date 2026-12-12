@@ -3,9 +3,6 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { loginAccount } from '../api';
 import { storeToken } from '../session';
 
-const controlClass =
-  'rounded-md border border-white/15 bg-page px-3 py-2 text-ink';
-
 function readNotice(state: unknown): string {
   if (!state || typeof state !== 'object' || !('notice' in state)) {
     return '';
@@ -42,7 +39,7 @@ export function LoginPage() {
         <label className="grid gap-2 text-sm font-medium">
           Email
           <input
-            className={controlClass}
+            className="control"
             type="email"
             autoComplete="email"
             value={email}
@@ -52,7 +49,7 @@ export function LoginPage() {
         <label className="grid gap-2 text-sm font-medium">
           Password
           <input
-            className={controlClass}
+            className="control"
             type="password"
             autoComplete="current-password"
             value={password}

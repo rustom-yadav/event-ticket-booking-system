@@ -3,9 +3,6 @@ import { listEvents, searchEvents, type TicketEvent } from '../api';
 import { readSession } from '../session';
 import { EventCard } from './event-card';
 
-const controlClass =
-  'rounded-md border border-white/15 bg-page px-3 py-2 text-ink';
-
 const categories = [
   ['concert', 'Concert'],
   ['conference', 'Conference'],
@@ -104,7 +101,7 @@ export function EventsPage() {
         <label className="grid gap-2 text-sm font-medium">
           Name
           <input
-            className={controlClass}
+            className="control"
             value={filters.name}
             onChange={(event) => setFilter('name', event.target.value)}
           />
@@ -112,7 +109,7 @@ export function EventsPage() {
         <label className="grid gap-2 text-sm font-medium">
           Venue
           <input
-            className={controlClass}
+            className="control"
             value={filters.venue}
             onChange={(event) => setFilter('venue', event.target.value)}
           />
@@ -120,7 +117,7 @@ export function EventsPage() {
         <label className="grid gap-2 text-sm font-medium">
           Category
           <select
-            className={controlClass}
+            className="control"
             value={filters.category}
             onChange={(event) => setFilter('category', event.target.value)}
           >
@@ -135,7 +132,7 @@ export function EventsPage() {
         <label className="grid gap-2 text-sm font-medium">
           From
           <input
-            className={controlClass}
+            className="control"
             type="date"
             value={filters.from}
             onChange={(event) => setFilter('from', event.target.value)}
@@ -144,7 +141,7 @@ export function EventsPage() {
         <label className="grid gap-2 text-sm font-medium">
           To
           <input
-            className={controlClass}
+            className="control"
             type="date"
             value={filters.to}
             onChange={(event) => setFilter('to', event.target.value)}
@@ -153,7 +150,7 @@ export function EventsPage() {
         <label className="grid gap-2 text-sm font-medium">
           Minimum price
           <input
-            className={controlClass}
+            className="control"
             inputMode="decimal"
             value={filters.minPrice}
             onChange={(event) => setFilter('minPrice', event.target.value)}
@@ -162,7 +159,7 @@ export function EventsPage() {
         <label className="grid gap-2 text-sm font-medium">
           Maximum price
           <input
-            className={controlClass}
+            className="control"
             inputMode="decimal"
             value={filters.maxPrice}
             onChange={(event) => setFilter('maxPrice', event.target.value)}
